@@ -1,12 +1,14 @@
-# ClueWeaver Studio — v0.1.0 development preview
+# ClueWeaver Studio — browser-verified
 
-[Download development ZIP](ClueWeaverStudio-v0.1.0-dev.zip) · [SHA-256 sidecar](ClueWeaverStudio-v0.1.0-dev.zip.sha256)
+[Download verified ZIP](ClueWeaverStudio-v0.1.0-dev.zip) · [SHA-256 sidecar](ClueWeaverStudio-v0.1.0-dev.zip.sha256)
 
 [日本語](README.md) · [MIT](LICENSE)
 
 **Keep the intended pixel art intact and disclose the fewest permitted cells needed to remove alternate solutions.** A local authoring, proof and export studio for black-and-white nonograms. When ordinary row and column clues admit multiple answers, select minimal extra given filled/empty cells from an author-specified set. Exact within the allowed finite set and budget: minimize added cells, then declared disclosure cost, then row-major lexical order. The given-bearing variant is explicitly distinguished from ordinary clues-only nonograms.
 
-**Development preview; complete Chromium acceptance remains OPEN.** Node, independent Python, HTTP and six Inkscape SVG renders matched 153,488 RGBA pixels. The first [official real Chromium run](https://github.com/Masanori-Spec/clue-weaver-studio/actions/runs/52301303217) passed five functional checkpoints (blocked demo, allowed-cell editing, proved four-cell optimum, 21 play deductions, three reviews and actual independent SVG/JSON download verification). The independent puzzle SVG DOM checks passed before a 30-second screenshot timeout on the standalone SVG document. This revision retains standalone DOM assertions and captures the independently verified exact SVG bytes in a normal HTML consumer as well. Full revised browser acceptance, actual IndexedDB, layout, screenshot inspection, physical devices and other browsers/manual screen readers remain unverified.
+**Verified deliverable.** [Official real Chromium acceptance passed](https://github.com/Masanori-Spec/clue-weaver-studio/actions/runs/52303985842) ([job](https://github.com/Masanori-Spec/clue-weaver-studio/actions/runs/52303985842/job/161757590955), commit dd363b25ea57fd8aae12756a130da787f4ceee63). Chromium 151.0.7922.34 passed 11 acceptance blocks, 56 viewport/language/route checks and 14 accessible-name views, actual IndexedDB recovery/conflict, actual SVG consumer and independent packet verification, zero external attempts/sends/page errors. The initial standalone SVG screenshot timeout was resolved while retaining the standalone DOM assertions and additionally capturing the verified SVG in ordinary HTML. Screenshot images were not manually inspected; physical devices, other browsers and manual screen readers remain unverified.
+
+The distribution remains the exact successful archive (filename and embedded version still v0.1.0-dev), unchanged: 98,799 bytes, SHA-256 318f02b3eff584b6cfd23e3fb1c06c730b6508153822f1a5d19f6fa2262990e0, 57 manifest entries. Embedded preview-era documentation/evidence is preserved as historical; the actual CI pass is documented here and in the linked run. No archive rename, rebuild or distinct version is claimed.
 
 ## Run locally
 
@@ -35,13 +37,13 @@ Open http://127.0.0.1:8769/. Local HTTP; file:// unsupported. Japanese default, 
 - Standalone puzzle JSON fields are only format/width/height/rows/cols/givens. Public SVG is fixed title plus integer rectangles (bitmap-like vector digits, marks and grid); Python independently reconstructs exact serialization, forbidding added comments, metadata or answer geometry. Private packet includes art, proof and separate answer. No runtime image/font fetch.
 - IndexedDB current and previous snapshots saved in one readwrite transaction, with SHA integrity and optimistic prior-hash conflict. An unsaved competing tab cannot overwrite a later write; download unsaved backup and reload. Memory fallback if storage fails. Local data can disappear with profile/quota/data clearing.
 
-## Verified evidence (native SVG + non-browser)
+## Verified evidence (independent, native SVG and Chromium)
 
 - Node: 16 tests; all 512 possible 3×3 intended pictures classified by independent ordinary clue-bucket brute force, ten complete small-board subset enumerations, bounded proof, stale review, backup conflict, output separation and coherent answer substitution refused; seven bilingual virtual-DOM views with labels in blocked/proposed/reviewed states.
 - Independent Python: 54 synthetic packets (49 optimal, 5 infeasible; 37 diagnostic, 17 reviewed), 7,740 permitted subsets, 117 counterexample witnesses, selected uniqueness and all earlier-subset eliminations checked, exact public SVG/JSON geometry and review binding. Coherent answer-output hash rewrite refused. Fixed timestamp examples are byte-identical across two regenerations.
 - Six-by-six synthetic diagonal: 4,096 available subsets, optimum five cells [0,7,14,21,28] cost0, 32 solver checks/763 witness skips/31 witnesses, independent prefix-search parity. Node observed 42ms search and 29ms packet, 6,332 bytes; timing varies by board/device.
 - Actual Inkscape 1.4: three original synthetic fixtures (X figure, empty-white given, two-digit clue 12), six puzzle/answer SVGs rendered to PNG. All 153,488 RGBA pixels matched independently drawn Pillow references, see native evidence (ZIP: ClueWeaverStudio/docs/evidence/native-render.json). No universal cross-renderer guarantee.
-- Local HTTP: 17 exact files and strict CSP/referrer/DNS/content-type. Chromium gate OPEN. Prepared eleven checks: original art controls and subset cap, proof application, play and contradiction/line hints, reviewed files and actual independent SVG consumer, stale, actual IndexedDB recovery/conflict, 56 viewport/language/route checks, 14 accessible-name views, 4096 actual-browser proof with independent packet; zero outside requests and page errors required. Actual results not yet observed.
+- Local HTTP: 17 exact files and strict CSP/referrer/DNS/content-type. Actual Chromium passed all eleven blocks: strict CSP and bilingual switch; art editing/candidate cap; checked four-cell optimum and explicit apply; contradiction/21 line deductions; three reviews, actual puzzle/answer SVG/JSON and independent verification; actual consumer (161 puzzle rects, 166 answer rects, width182); stale rebind; actual IndexedDB restoration/conflict; 56 viewport checks (320/390/768/1440×7×2; root overflow visible and content widths exact); 14 accessible-name views; independent downloaded browser proof on 4096 subsets. Browser measured 18ms search/11ms packet, 6,332 bytes on this fixture, not a speed guarantee. Zero external attempts, sends or page errors.
 
     node --test tests/*.test.js
     python3 tools/check_independent.py
@@ -56,7 +58,7 @@ Actual browser with preinstalled official binary:
 
     CLUEWEAVER_CHROMIUM=/path/to/chromium python3 tests/browser_e2e.py --out /tmp/clueweaver-browser
 
-[Prepared standard free official CI](.github/workflows/browser-ci.yml): public repositories only, Ubuntu 24.04 hosted runner, contents:read, 20-minute timeout, no cache/artifact upload/paid runner. Exact development ZIP SHA, complete manifest and outer/embedded workflow checked before tests. Actual browser gate remains pending.
+[Prepared standard free official CI](.github/workflows/browser-ci.yml): public repositories only, Ubuntu 24.04 hosted runner, contents:read, 20-minute timeout, no cache/artifact upload/paid runner. Exact development ZIP SHA, complete manifest and outer/embedded workflow checked before tests. Actual browser acceptance passed in the linked run.
 
 ## Scope
 

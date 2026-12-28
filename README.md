@@ -1,12 +1,14 @@
-# ClueWeaver Studio — v0.1.0 開発版
+# ClueWeaver Studio — 実ブラウザ検証済み
 
-[開発ZIPを入手](ClueWeaverStudio-v0.1.0-dev.zip) · [SHA-256](ClueWeaverStudio-v0.1.0-dev.zip.sha256)
+[検証済みZIPを入手](ClueWeaverStudio-v0.1.0-dev.zip) · [SHA-256](ClueWeaverStudio-v0.1.0-dev.zip.sha256)
 
 [English](README.en.md) · [MIT](LICENSE)
 
 **描きたいドット絵を変えず、別解を排除する最少の開示マスを考える。** 白黒ノノグラムの制作・検証・書き出しを一つにしたローカルスタジオです。通常の行列ヒントだけで複数の答えが成立する場合、絵を変更せず作者が許可した黒/白のマスだけを追加givenとして与えます。最少追加数、次に開示コスト、同値時は行優先辞書順を厳密に選びます。追加given版は通常のノノグラムから区別します。
 
-**開発版・実Chromium全受入ゲート未達。** Node、独立Python、HTTPと実Inkscape6 SVG/153,488 RGBA画素一致。公式無料標準GitHub Actionsの初回 [実Chromium run](https://github.com/Masanori-Spec/clue-weaver-studio/actions/runs/52301303217) は合成デモ、制約編集、最少4適用、プレイ21論理hint、3レビュー/実SVG・JSON独立照合の5チェック合格。独立したSVG問題面のDOM判定通過後、単独SVGドキュメントのスクリーンショットで30秒timeout。修正版はそのDOM判定を保持し、検証済SVGを通常HTMLにも表示して撮影する方式に変更しました。修正版全実ブラウザ結果は未確認。実IndexedDB/画面幅・他ブラウザ・物理機/目視・手動スクリーンリーダーは未確認です。
+**正式検証済み成果物。** [GitHub Actions 実Chromium合格](https://github.com/Masanori-Spec/clue-weaver-studio/actions/runs/52303985842)（[合格job](https://github.com/Masanori-Spec/clue-weaver-studio/actions/runs/52303985842/job/161757590955)、commit dd363b25ea57fd8aae12756a130da787f4ceee63）。Chromium 151.0.7922.34、11受入ブロック、56画面幅/言語/経路・14 accessible name、実IndexedDB・競合復旧・実SVG消費・独立検証、外部通信試行0/送信0・page error 0。初回の単独SVG画面撮影timeoutは修正版で単独DOM判定を保持し、検証済SVGを通常HTMLにも表示して撮影する方式へ変更したもの。撮影画像の手動目視、物理端末、他ブラウザ、手動スクリーンリーダーは未確認。
+
+配布物は合格した同一ZIP（ファイル名・同梱版表記は v0.1.0-dev のまま）を変更せず案内します。98,799 bytes、SHA-256 318f02b3eff584b6cfd23e3fb1c06c730b6508153822f1a5d19f6fa2262990e0、manifest 57件。ZIP内部の開発時点のREADME/証跡は当時の状態を保持し、実CI合格は本リポジトリREADMEと上記runで確認できます。ZIP/workflowの改名や再ビルドによる別成果物はありません。
 
 ## 起動
 
@@ -40,7 +42,7 @@ http://127.0.0.1:8769/ を開く。file:// は非対応、日本語既定、右�
 - 独立Python：54合成packet（最適49・不成立5、診断37/レビュー済17）、7,740候補部分集合/117反例。最小開示の先行集合排除、一意解と公開ファイルの完全幾何、整合済hashを再計算しても解答置換拒否。固定時刻の合成出力を2度生成してbyte一致。
 - 6×6合成対角：4096候補、最適5マス [0,7,14,21,28]、コスト0、32 solver探索・763反例スキップ、31反例。独立列prefix oracle一致、Node実測探索42ms、packet29ms、6,332B。入力/機器依存。探索上限のため任意盤面の完全計算を保証しない。
 - 実Inkscape 1.4：合成X、白given、12の2桁ヒント含む3種類の問題/解答6SVGを実PNGにレンダリング。別Pillow矩形描画と153,488全RGBA画素が一致（証跡 (ZIP: ClueWeaverStudio/docs/evidence/native-render.json)）。画像描画系による一般保証ではない。
-- ローカルHTTP17ファイルexact bytes・CSP/Referrer/DNS/Content-Type。実Chromiumは未達。脚本は11項目（原画編集・候補上限/キーボード・別解/最適適用・プレイhint/矛盾・3レビュー・実SVG/JSONダウンロード・独立SVG消費・stale・実復元/競合・56 responsive/14 accessible name views・4096実browser packet）と外部送信/エラー0を要求。未実行結果は未確認。
+- ローカルHTTP17ファイル exact bytes・CSP/Referrer/DNS/Content-Type。上記実Chromiumで11ブロックすべて合格。厳格CSP・日英切替、原画変更と候補上限、最少4開示の独立証明・適用、矛盾と21論理hint、3レビューと実問題SVG/JSON・解答分離、独立SVG消費（問題161矩形、解答166矩形、幅182）、stale、実IndexedDB復元/競合、320/390/768/1440幅×7画面×2言語の56検証（ルートoverflow非隠蔽、内容幅一致）、14 accessible-name views、4096実browser packetを独立照合。実browser探索18ms・packet11ms、6,332B（合成特定例、速度保証なし）、外部試行/外部送信/page errorsすべて0。
 
     node --test tests/*.test.js
     python3 tools/check_independent.py
@@ -55,7 +57,7 @@ http://127.0.0.1:8769/ を開く。file:// は非対応、日本語既定、右�
 
     CLUEWEAVER_CHROMIUM=/path/to/chromium python3 tests/browser_e2e.py --out /tmp/clueweaver-browser
 
-[公式無料標準CI](.github/workflows/browser-ci.yml)は公開repoのみ、Ubuntu24.04、contents:read、20分timeout、cache/artifact upload/有料runnerなし。開発ZIP完全SHA・manifest・root/同梱workflow一致後に実行。実ブラウザ結果は現段階で未達。
+[公式無料標準CI](.github/workflows/browser-ci.yml)は公開repoのみ、Ubuntu24.04、contents:read、20分timeout、cache/artifact upload/有料runnerなし。開発ZIP完全SHA・manifest・root/同梱workflow一致後に実行。上記runにて実ブラウザ受入合格。
 
 ## 制約
 
